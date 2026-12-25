@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.env
+build/
+data/
+dist/
+deploy_area/
+.dart_tool/

@@ -1,0 +1,130 @@
+{
+ "openapi": "3.0.3",
+ "info": {
+  "title": "order check app",
+  "version": "2.1"
+ },
+ "paths": {
+  "/": {
+   "get": {
+    "summary": "The page: a form and the last answers",
+    "security": []
+   }
+  },
+  "/api/answer": {
+   "get": {
+    "summary": "One saved answer by its id (400 bad id, 404 no such answer)",
+    "security": []
+   }
+  },
+  "/api/batch": {
+   "post": {
+    "summary": "Up to 20 inputs in one call, one answer or the errors for each",
+    "security": [
+     {
+      "key": []
+     }
+    ]
+   }
+  },
+  "/api/docs": {
+   "get": {
+    "summary": "Every route of the app, whether it needs the key, what it does",
+    "security": []
+   }
+  },
+  "/api/export.csv": {
+   "get": {
+    "summary": "Every answer as a CSV file (opens in any spreadsheet)",
+    "security": [
+     {
+      "key": []
+     }
+    ]
+   }
+  },
+  "/api/predict": {
+   "post": {
+    "summary": "One answer for one JSON input",
+    "security": [
+     {
+      "key": []
+     }
+    ]
+   }
+  },
+  "/api/range": {
+   "get": {
+    "summary": "The answers with ids from..to (at most 50 rows)",
+    "security": []
+   }
+  },
+  "/api/recent": {
+   "get": {
+    "summary": "The 10 newest answers",
+    "security": [
+     {
+      "key": []
+     }
+    ]
+   }
+  },
+  "/api/search": {
+   "get": {
+    "summary": "The newest answers, one label if you ask (limit 1 to 100)",
+    "security": []
+   }
+  },
+  "/api/stats": {
+   "get": {
+    "summary": "How many answers, how many of each label, the average score",
+    "security": []
+   }
+  },
+  "/api/version": {
+   "get": {
+    "summary": "The app version and how many feature routes it has",
+    "security": []
+   }
+  },
+  "/check": {
+   "get": {
+    "summary": "The form without JavaScript",
+    "security": []
+   }
+  },
+  "/health": {
+   "get": {
+    "summary": "Is the app up? (and its version)",
+    "security": []
+   }
+  },
+  "/hooks/partner": {
+   "post": {
+    "summary": "Signed events from the partner (each event only once)",
+    "security": []
+   }
+  },
+  "/metrics": {
+   "get": {
+    "summary": "Requests, errors, slowest call",
+    "security": []
+   }
+  },
+  "/ready": {
+   "get": {
+    "summary": "Can the app do its job? (store + every setting, names only)",
+    "security": []
+   }
+  }
+ },
+ "components": {
+  "securitySchemes": {
+   "key": {
+    "type": "apiKey",
+    "in": "header",
+    "name": "X-API-Key"
+   }
+  }
+ }
+}
